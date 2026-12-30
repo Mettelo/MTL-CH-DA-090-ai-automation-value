@@ -15,9 +15,9 @@ Click a file → Download raw file or clone/download ZIP of repository. Keep ori
 
 [Direct download or API](https://api.worldbank.org/v2/country/GBR;NGA;KEN;GHA/indicator/SP.POP.TOTL?date=2019:2023&format=json&per_page=100) · [Alternative official route](https://data.worldbank.org/indicator/SP.POP.TOTL)
 
-Indicator page → Download CSV, extract ZIP, select same four ISO3 countries and 2019–2023. Preserve nulls.
+Indicator page → Download CSV, extract ZIP, select same four ISO3 countries and 2019–2023. Preserve nulls. If using CSV alternative, use population.csv rather than JSON.
 
-Save to `data/raw/population.json`. Browser text response: save actual file, not a web page. In repository root run:
+For direct JSON route save to `data/raw/population.json`; for CSV alternative save to `data/raw/population.csv`. Browser text response: save actual file, not a web page. In repository root run:
 
 ```sh
 curl -L --fail --retry 3 "https://api.worldbank.org/v2/country/GBR;NGA;KEN;GHA/indicator/SP.POP.TOTL?date=2019:2023&format=json&per_page=100" -o "data/raw/population.json"
@@ -29,9 +29,9 @@ On Windows use `curl.exe`. Rights: World Bank data licensing defaults CC BY 4.0 
 
 [Direct download or API](https://api.worldbank.org/v2/country/GBR;NGA;KEN;GHA/indicator/SP.URB.TOTL.IN.ZS?date=2019:2023&format=json&per_page=100) · [Alternative official route](https://data.worldbank.org/indicator/SP.URB.TOTL.IN.ZS)
 
-Same CSV download route and time/country filtering; check percentage units and per-indicator metadata.
+Same CSV download route and time/country filtering; check percentage units and per-indicator metadata. If using CSV alternative, use urban_share.csv rather than JSON.
 
-Save to `data/raw/urban_share.json`. Browser text response: save actual file, not a web page. In repository root run:
+For direct JSON route save to `data/raw/urban_share.json`; for CSV alternative save to `data/raw/urban_share.csv`. Browser text response: save actual file, not a web page. In repository root run:
 
 ```sh
 curl -L --fail --retry 3 "https://api.worldbank.org/v2/country/GBR;NGA;KEN;GHA/indicator/SP.URB.TOTL.IN.ZS?date=2019:2023&format=json&per_page=100" -o "data/raw/urban_share.json"
