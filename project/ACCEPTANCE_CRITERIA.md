@@ -19,3 +19,9 @@ paired time change=manual minutes−assisted minutes incl validation; median pai
 5. Clean rerun representative cases; report actual command, date and outcome. No fabricated pass.
 
 A below-threshold model can be an honest completed evaluation; do not recommend release if target fails. Mandatory safety/source/reproducibility failures are incomplete until resolved.
+
+## Participant completion gate
+
+20 timed attempts across ten pairs; 5 values independently checked; no fabricated time; no introduced critical errors or deterioration in accuracy for adopt recommendation; costs explicitly hypothetical.
+
+Validate the [output contract](../templates/OUTPUT_CONTRACT.md). Pilot targets are decision rules, not achieved results. Retain full failure denominators.

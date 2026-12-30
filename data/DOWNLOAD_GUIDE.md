@@ -2,6 +2,12 @@
 
 Start here before implementation. Source links are publisher-listed or constructed from official documented API queries. Not every binary/API endpoint has been end-to-end downloaded by Mettelo; open and check actual inputs before commencing.
 
+## Recommended acquisition and readiness
+
+**Alternative bulk CSV ZIPs:** [population](https://api.worldbank.org/v2/en/indicator/SP.POP.TOTL?downloadformat=csv) and [urban share](https://api.worldbank.org/v2/en/indicator/SP.URB.TOTL.IN.ZS?downloadformat=csv). Extract main API_*.csv indicator table, not metadata files; save as population.csv and urban_share.csv. Use identical countries/years; readiness check handles both formats.
+
+Live publisher dataset is required; if request fails use alternative in data guide. No unrelated substitutes. Run `python scripts/check_inputs.py --download` from repository root. The optional helper checks format, field names, minimum record counts and hashes without overwriting. --download attempts only the listed official endpoints and does not certify availability. --prepare copies/builds local publisher inputs. See [participant checklist](../project/PARTICIPANT_CHECKLIST.md). When actual source cannot open, stop and use documented publisher alternatives.
+
 ## Required inputs
 World Bank WDI population (SP.POP.TOTL) and urban population share (SP.URB.TOTL.IN.ZS), 2019–2023; provided ten-task benchmark and blank measurement log.
 

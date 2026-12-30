@@ -4,6 +4,10 @@
 
 **Expected fields:** API response [metadata, rows], rows.countryiso3code, date, value, indicator.id; population persons, urban share percent. Null not zero, urban share difference in percentage points.
 
+## Field-level reference
+
+countryiso3code/date/indicator.id/value: key and null-safe fact; SP.POP.TOTL: persons; SP.URB.TOTL.IN.ZS: percent; differences in percentage points, not percent growth. task_id: T01–T10; ALL: four countries; method/order: manual/assisted alternating.
+
 Confirm the actual source columns and types. Complete this table for every required and derived field before implementation.
 
 | Observed field | Meaning / unit | Source type | Working type | Null / unknown rule | Key / join role | Non-sensitive example |
