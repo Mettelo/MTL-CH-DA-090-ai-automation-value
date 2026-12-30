@@ -1,0 +1,11 @@
+task_id,country,question,expected_format
+T01,GBR,population 2023,one level persons
+T02,NGA,population 2019 to 2023 absolute change,difference persons
+T03,KEN,population 2019 to 2023 percentage change,(2023-2019)/2019*100
+T04,GHA,urban share 2023,percent
+T05,GBR,urban share 2019 to 2023 change,percentage points
+T06,NGA,urban share 2019 to 2023 change,percentage points
+T07,ALL,rank 2023 population across four countries,descending persons; tie ISO3
+T08,ALL,compare 2023 urban share across four countries,descending percent; tie ISO3
+T09,KEN,population 2020 and 2021; absolute difference,two levels plus difference persons
+T10,GHA,2019 and 2023 population and urban share; describe changes,4 levels plus differences; no cause claim
