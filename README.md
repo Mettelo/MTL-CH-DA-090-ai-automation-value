@@ -18,10 +18,12 @@ Ten paired reporting tasks over fixed 2019–2023 World Bank indicators and four
 - [Data download and access guide](data/DOWNLOAD_GUIDE.md) — exact files, direct and alternative routes, local paths, rights and data readiness checks.
 - [Getting started](project/GETTING_STARTED.md) — prerequisites, setup and first checkpoint.
 
+**Data ready to use:** [population.csv](data/raw/population.csv) and [urban_share.csv](data/raw/urban_share.csv). Download the whole repository via **Code → Download ZIP**, extract it, and run `python scripts/check_inputs.py` from the extracted folder. Two scoped World Development Indicators CSVs, four countries × five years each (40 non-null indicator cells). Population 445 bytes; urban share 707 bytes. Publisher ZIPs and metadata preserved; source data last updated 16 December 2026. Derived CSVs retain original value strings without rounding. See [data readiness](data/READINESS_STATUS.md) and [download guide](data/DOWNLOAD_GUIDE.md).
+
 **Data:** World Bank WDI population (SP.POP.TOTL) and urban population share (SP.URB.TOTL.IN.ZS), 2019–2023; provided ten-task benchmark and blank measurement log.
 
-- [World Bank population JSON](https://api.worldbank.org/v2/country/GBR;NGA;KEN;GHA/indicator/SP.POP.TOTL?date=2019:2023&format=json&per_page=100) — [alternative](https://data.worldbank.org/indicator/SP.POP.TOTL); save as `data/raw/population.json`.
-- [World Bank urban share JSON](https://api.worldbank.org/v2/country/GBR;NGA;KEN;GHA/indicator/SP.URB.TOTL.IN.ZS?date=2019:2023&format=json&per_page=100) — [alternative](https://data.worldbank.org/indicator/SP.URB.TOTL.IN.ZS); save as `data/raw/urban_share.json`.
+- Publisher fallback: [World Bank population JSON](https://api.worldbank.org/v2/country/GBR;NGA;KEN;GHA/indicator/SP.POP.TOTL?date=2019:2023&format=json&per_page=100) — [alternative](https://data.worldbank.org/indicator/SP.POP.TOTL); save as `data/raw/population.json`.
+- Publisher fallback: [World Bank urban share JSON](https://api.worldbank.org/v2/country/GBR;NGA;KEN;GHA/indicator/SP.URB.TOTL.IN.ZS?date=2019:2023&format=json&per_page=100) — [alternative](https://data.worldbank.org/indicator/SP.URB.TOTL.IN.ZS); save as `data/raw/urban_share.json`.
 - [report_tasks.csv](data/samples/report_tasks.csv)
 - [measurement_log.csv](data/samples/measurement_log.csv)
 
@@ -29,10 +31,10 @@ Ten paired reporting tasks over fixed 2019–2023 World Bank indicators and four
 
 **Tools:** Excel/LibreOffice, Python optional, local Ollama/Qwen or another locally available approved model; no paid API required. Actual AI inference required for AI comparison.
 
-**First checkpoint:** Load both JSON files; inspect one GBR 2023 record for each indicator and verify units. Start T01 only after source manifest is complete.
+**First checkpoint:** Open both supplied CSVs (or equivalent official JSON responses); inspect GBR for 2023 in each indicator and verify units. Start T01 only after source manifest is complete.
 
 ## What to do
-1. Download both indicators; extract 4 countries × 5 years × 2 indicators (40 possible cells); check metadata, null counts and units. Freeze sources and prepare verified reference answers for 10 tasks separately.
+1. Open both bundled indicators; extract 4 countries × 5 years × 2 indicators (40 possible cells); check metadata, null counts and units. Freeze sources and prepare verified reference answers for 10 tasks separately.
 2. Define manual workflow (spreadsheet/query + writing) and assisted workflow (same source facts + local model + human validation). Set same task constraints, output format and timing rules; include validation/rework time.
 3. Run all 10 paired tasks with alternating method order (odd manual first, even assisted first) and reset state. Capture actual minutes and errors; do not invent timings or omit failed attempts.
 4. Score both outputs against reference answers: numeric facts, units, missingness, unsupported claims. Compare median paired time change, accuracy and rework. Model hypothetical value using stated hourly cost and usage volume with low/base/high assumptions.
@@ -64,7 +66,7 @@ See [detailed handover requirements](project/DELIVERABLES.md) and [exact output 
 Targets are assessment/pilot criteria, not achieved outcomes. A transparent below-target evaluation can satisfy the challenge if evidence is complete and release is not recommended. See [acceptance criteria](project/ACCEPTANCE_CRITERIA.md) and [rubric](project/ASSESSMENT_RUBRIC.md).
 
 ## Suggested schedule
-Session 1: download and inspect; sessions 2–3: implement minimum workflow; sessions 4–5: test/reconcile; final session: recommendation, demo and self-assessment.
+Session 1: open and inspect bundled data; sessions 2–3: implement minimum workflow; sessions 4–5: test/reconcile; final session: recommendation, demo and self-assessment.
 
 ## Resources
 - [World Bank API docs](https://datahelpdesk.worldbank.org/knowledgebase/articles/898599-indicator-api-queries)

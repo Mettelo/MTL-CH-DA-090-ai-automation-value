@@ -3,22 +3,22 @@
 This is step-by-step guidance, not completed solution code. Ten paired reporting tasks over fixed 2019–2023 World Bank indicators and four countries (GBR, NGA, KEN, GHA). One participant compares manual and assisted workflows on identical frozen inputs; no causal claim or unobserved realised savings.
 
 ## Phase 0 — make inputs ready
-Load both JSON files; inspect one GBR 2023 record for each indicator and verify units. Start T01 only after source manifest is complete. Complete [source manifest](../data/metadata/SOURCE_MANIFEST.md); record file hashes, field mapping and baseline counts before selecting evaluation examples.
+Open both supplied CSVs (or equivalent official JSON responses); inspect GBR for 2023 in each indicator and verify units. Start T01 only after source manifest is complete. Complete [source manifest](../data/metadata/SOURCE_MANIFEST.md); record file hashes, field mapping and baseline counts before selecting evaluation examples.
 
 ### First practical check: acquire and inspect both indicators
-When using JSON API, run:
+For the bundled CSVs, open `data/raw/population.csv` and `data/raw/urban_share.csv` in Excel/LibreOffice; confirm four unique country rows and five year columns. For the optional JSON API fallback, run:
 
 ```sh
 python -c "import json; a=json.load(open('data/raw/population.json')); print(a[0]); print(a[1][0])"
 ```
 
-If using publisher CSV ZIP fallback, save extracted indicator tables as population.csv and urban_share.csv, **not** JSON. World Bank download CSV often includes metadata rows before headers; inspect top rows and use the actual header (Country Code, indicator columns and years). Filter GBR/NGA/KEN/GHA and 2019–2023. Use null/blank as missing. In a workbook or script pivot to one row per country-year-indicator and validate 40 possible cells before starting tasks. For T01 calculate reference manually, then time manual and assisted outputs independently; don't count setup time as task time without explicit disclosure.
+If using publisher CSV ZIP fallback instead of the bundled files, save extracted indicator tables as population.csv and urban_share.csv, **not** JSON. World Bank download CSV often includes metadata rows before headers; inspect top rows and use the actual header (Country Code, indicator columns and years). Filter GBR/NGA/KEN/GHA and 2019–2023. Use null/blank as missing. In a workbook or script pivot to one row per country-year-indicator and validate 40 possible cells before starting tasks. For T01 calculate reference manually, then time manual and assisted outputs independently; don't count setup time as task time without explicit disclosure.
 
 ## Phase 1 — Prepare
 
-Download both indicators; extract 4 countries × 5 years × 2 indicators (40 possible cells); check metadata, null counts and units. Freeze sources and prepare verified reference answers for 10 tasks separately.
+Open both bundled indicators; extract 4 countries × 5 years × 2 indicators (40 possible cells); check metadata, null counts and units. Freeze sources and prepare verified reference answers for 10 tasks separately.
 
-**Checkpoint:** Load both JSON files; inspect one GBR 2023 record for each indicator and verify units. Start T01 only after source manifest is complete.
+**Checkpoint:** Open both supplied CSVs (or equivalent official JSON responses); inspect GBR for 2023 in each indicator and verify units. Start T01 only after source manifest is complete.
 
 ## Phase 2 — Design
 

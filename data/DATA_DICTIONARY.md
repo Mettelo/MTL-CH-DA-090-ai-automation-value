@@ -2,7 +2,7 @@
 
 **Grain and source:** World Bank WDI population (SP.POP.TOTL) and urban population share (SP.URB.TOTL.IN.ZS), 2019–2023; provided ten-task benchmark and blank measurement log.
 
-**Expected fields:** API response [metadata, rows], rows.countryiso3code, date, value, indicator.id; population persons, urban share percent. Null not zero, urban share difference in percentage points.
+**Expected fields:** Bundled CSV fields: Country Name, Country Code, Indicator Name, Indicator Code, 2019–2023. Unpivot years to countryiso3code, date, value, indicator.id (or use official JSON fields directly); population persons, urban share percent. Null not zero, urban share difference in percentage points.
 
 ## Field-level reference
 

@@ -12,13 +12,13 @@ Create your own delivery repository or local copy. Record master commit, tool ve
 
 ## First session (60–90 minutes excluding downloads/setup)
 1. Read [brief](PROJECT_BRIEF.md) and [deliverables](DELIVERABLES.md).
-2. Follow [download guide](../data/DOWNLOAD_GUIDE.md) in order. Make data/raw and data/processed if missing. Complete source manifest.
-3. Inspect actual fields: API response [metadata, rows], rows.countryiso3code, date, value, indicator.id; population persons, urban share percent. Null not zero, urban share difference in percentage points.
-4. **Checkpoint:** Load both JSON files; inspect one GBR 2023 record for each indicator and verify units. Start T01 only after source manifest is complete.
+2. Open the bundled inputs using the [download guide](../data/DOWNLOAD_GUIDE.md). Run `python scripts/check_inputs.py` from the repository root; complete the source manifest.
+3. Inspect actual fields: Bundled CSV fields: Country Name, Country Code, Indicator Name, Indicator Code, 2019–2023. Unpivot years to countryiso3code, date, value, indicator.id (or use official JSON fields directly); population persons, urban share percent. Null not zero, urban share difference in percentage points.
+4. **Checkpoint:** Open both supplied CSVs (or equivalent official JSON responses); inspect GBR for 2023 in each indicator and verify units. Start T01 only after source manifest is complete.
 5. Save a short evidence note with observed source counts and resolved issues; don't start implementation until required files open.
 
 ## Recommended sequence
-1. Download both indicators; extract 4 countries × 5 years × 2 indicators (40 possible cells); check metadata, null counts and units. Freeze sources and prepare verified reference answers for 10 tasks separately.
+1. Open both bundled indicators; extract 4 countries × 5 years × 2 indicators (40 possible cells); check metadata, null counts and units. Freeze sources and prepare verified reference answers for 10 tasks separately.
 2. Define manual workflow (spreadsheet/query + writing) and assisted workflow (same source facts + local model + human validation). Set same task constraints, output format and timing rules; include validation/rework time.
 3. Run all 10 paired tasks with alternating method order (odd manual first, even assisted first) and reset state. Capture actual minutes and errors; do not invent timings or omit failed attempts.
 4. Score both outputs against reference answers: numeric facts, units, missingness, unsupported claims. Compare median paired time change, accuracy and rework. Model hypothetical value using stated hourly cost and usage volume with low/base/high assumptions.
